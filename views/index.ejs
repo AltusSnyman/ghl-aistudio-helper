@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GHL Prompt Builder — AI Studio Helper</title>
+  <meta name="description" content="Generate the perfect prompt for GoHighLevel AI Studio. Describe your business and let AI build your website prompt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#g1)"/><path d="M10 17l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="2" y1="2" x2="30" y2="30"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">GHL Prompt Builder</h1>
+          <p class="brand-subtitle">AI Studio Helper</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Section -->
+    <form id="promptForm" class="prompt-form" autocomplete="off">
+
+      <!-- Hero / Chat Input -->
+      <section class="form-card chat-card">
+        <div class="chat-hero">
+          <h2 class="chat-title">Tell us everything about your business</h2>
+          <p class="chat-subtitle">Include your business name, niche, location, contact details, services with pricing, FAQs — the more detail you give, the better your website prompt will be.</p>
+        </div>
+
+        <div class="chat-input-wrapper">
+          <textarea
+            id="businessDescription"
+            name="businessDescription"
+            class="chat-textarea"
+            placeholder="Example: We are GreenScape Landscaping, a premium landscaping company based in Auckland, New Zealand. Phone: 021 555 1234, email: info@greenscape.co.nz. We offer lawn care ($50/visit), garden design ($200 consultation), tree removal ($300+), and irrigation systems ($500+). We've been in business for 10 years..."
+            rows="8"
+            required
+          ></textarea>
+          <button type="button" id="micBtn" class="mic-btn" title="Click to dictate with your microphone">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            <span class="mic-label">Use Mic</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Completeness Checklist -->
+      <section class="form-card checklist-card">
+        <div class="card-header">
+          <span class="card-icon">✅</span>
+          <h2>Completeness Check</h2>
+        </div>
+        <p class="card-description">We'll scan your description for these key details. Don't worry — you can generate without all of them!</p>
+        <div class="checklist">
+          <div class="check-item" id="check-name">
+            <span class="check-icon">○</span>
+            <span>Business name & niche</span>
+          </div>
+          <div class="check-item" id="check-contact">
+            <span class="check-icon">○</span>
+            <span>Location & contact details (phone, email, website, socials)</span>
+          </div>
+          <div class="check-item" id="check-services">
+            <span class="check-icon">○</span>
+            <span>All services with details & pricing</span>
+          </div>
+          <div class="check-item" id="check-faq">
+            <span class="check-icon">○</span>
+            <span>FAQ section</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Style Preferences -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-icon">🎨</span>
+          <h2>Style Preferences</h2>
+        </div>
+        <div class="style-selector">
+          <label class="style-option">
+            <input type="radio" name="style" value="Modern" checked>
+            <div class="style-card">
+              <div class="style-preview modern"></div>
+              <span>Modern</span>
+            </div>
+          </label>
+          <label class="style-option">
+            <input type="radio" name="style" value="Professional">
+            <div class="style-card">
+              <div class="style-preview professional"></div>
+              <span>Professional</span>
+            </div>
+          </label>
+          <label class="style-option">
+            <input type="radio" name="style" value="Luxury">
+            <div class="style-card">
+              <div class="style-preview luxury"></div>
+              <span>Luxury</span>
+            </div>
+          </label>
+          <label class="style-option">
+            <input type="radio" name="style" value="Dark">
+            <div class="style-card">
+              <div class="style-preview dark"></div>
+              <span>Dark</span>
+            </div>
+          </label>
+          <label class="style-option">
+            <input type="radio" name="style" value="Light">
+            <div class="style-card">
+              <div class="style-preview light"></div>
+              <span>Light</span>
+            </div>
+          </label>
+          <label class="style-option">
+            <input type="radio" name="style" value="Custom">
+            <div class="style-card">
+              <div class="style-preview custom"></div>
+              <span>Custom</span>
+            </div>
+          </label>
+        </div>
+        <div id="customStyleWrapper" class="custom-style-wrapper hidden">
+          <label for="customStyle">Describe your custom style</label>
+          <input type="text" id="customStyle" name="customStyle" placeholder="e.g. Harry Potter magical theme, Cyberpunk neon, Minimalist Japanese zen...">
+        </div>
+      </section>
+
+      <!-- Embed Codes -->
+      <section class="form-card">
+        <div class="card-header">
+          <span class="card-icon">📋</span>
+          <h2>Embed Codes</h2>
+        </div>
+        <p class="card-description">Paste your GoHighLevel embed codes below. These will be included in the final prompt so GHL places them on the correct pages.</p>
+        <div class="embed-grid">
+          <div class="form-group">
+            <label for="contactFormEmbed">Contact Form Embed <span class="embed-badge">→ Contact Page</span></label>
+            <textarea id="contactFormEmbed" name="contactFormEmbed" rows="3" class="code-input" placeholder='<iframe src="https://..."></iframe>'></textarea>
+          </div>
+          <div class="form-group">
+            <label for="calendarEmbed">Calendar / Booking Embed <span class="embed-badge">→ Booking Page</span></label>
+            <textarea id="calendarEmbed" name="calendarEmbed" rows="3" class="code-input" placeholder='<iframe src="https://..."></iframe>'></textarea>
+          </div>
+          <div class="form-group">
+            <label for="chatWidgetEmbed">Chat Widget Embed <span class="embed-badge badge-all">→ All Pages</span></label>
+            <textarea id="chatWidgetEmbed" name="chatWidgetEmbed" rows="3" class="code-input" placeholder='<script src="https://..."></script>'></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <div class="form-actions">
+        <button type="submit" id="submitBtn" class="btn-submit">
+          <span class="btn-text">Generate GHL Prompt</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Progress Section (hidden by default) -->
+    <section id="progressSection" class="progress-section hidden">
+      <div class="form-card">
+        <div class="card-header">
+          <span class="card-icon">⚡</span>
+          <h2>Generating Your Prompt</h2>
+        </div>
+        <div id="progressSteps" class="progress-steps"></div>
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <p id="progressMessage" class="progress-message">Starting...</p>
+      </div>
+    </section>
+
+    <!-- Result Section (hidden by default) -->
+    <section id="resultSection" class="result-section hidden">
+      <div class="form-card result-card">
+        <div class="card-header">
+          <span class="card-icon">✅</span>
+          <h2>Your GHL Prompt</h2>
+        </div>
+        <div class="result-meta">
+          <div class="char-counter">
+            <span id="charCount">0</span> / <span id="charMax">50,000</span> characters
+          </div>
+          <div id="charWarning" class="char-warning hidden">⚠️ Over limit — GHL may truncate</div>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="copyBtn" class="btn-action btn-copy">
+            <span>📋</span> Copy to Clipboard
+          </button>
+          <button type="button" id="downloadBtn" class="btn-action btn-download">
+            <span>💾</span> Download .txt
+          </button>
+        </div>
+        <div class="result-output">
+          <pre><code id="promptOutput"></code></pre>
+        </div>
+        <div class="result-footer">
+          <button type="button" id="newPromptBtn" class="btn-action btn-new">
+            ← Generate Another Prompt
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container">
+      <p>GHL Prompt Builder — Powered by UI/UX Pro Max + Marketing Skills</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
